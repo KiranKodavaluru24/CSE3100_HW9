@@ -1,0 +1,15 @@
+small
+https://math.nist.gov/MatrixMarket/data/SPARSKIT/drivcav_old/cavity05.html
+https://math.nist.gov/MatrixMarket/data/Harwell-Boeing/chemwest/west1505.html
+https://math.nist.gov/MatrixMarket/data/NEP/dwave/dw2048.html
+
+medium
+https://math.nist.gov/MatrixMarket/data/misc/hamm/memplus.html
+https://math.nist.gov/MatrixMarket/data/NEP/mvmrwk/rw5151.html
+https://math.nist.gov/MatrixMarket/data/SPARSKIT/tokamak/utm5940.html
+https://math.nist.gov/MatrixMarket/data/NEP/crystal/cry10000.html
+
+large
+https://math.nist.gov/MatrixMarket/data/NEP/airfoil/af23560.html
+https://math.nist.gov/pub/MatrixMarket2/SPARSKIT/fidap/fidapm11.mtx.gz
+https://math.nist.gov/pub/MatrixMarket2/misc/cylshell/s3dkt3m2.mtx.gz
