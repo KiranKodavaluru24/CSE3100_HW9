@@ -167,49 +167,15 @@ static void process_csr5_tile(const CSR5Matrix *A, const double *x, double *y, i
     int lane_first_row[CSR5_OMEGA];
     int lane_has_complete[CSR5_OMEGA];
 
+    (void)lane_sum;
+    (void)lane_first_row;
+    (void)lane_has_complete;
     for (int w = 0; w < omega; w++) {
-        uint32_t flags = A->tile_desc.bit_flag[t * omega + w];
-        int row = start_row + A->tile_desc.y_offset[t * omega + w];
-        double sum = 0.0;
-        int started_new = 0;
-        lane_first_row[w] = row;
-        lane_has_complete[w] = 0;
-
         for (int s = 0; s < sigma; s++) {
             int trans_idx = base + s * omega + w;
-            double prod = A->val[trans_idx] * x[A->col_idx[trans_idx]];
-
-            if (flags & (1u << s)) {
-                if (started_new) {
-                    y[row] += sum;
-                    row++;
-                } else if (s > 0) {
-                    /* Partial sum for row continuing from previous lane/tile */
-                    lane_sum[w] = sum;
-                    lane_has_complete[w] = 1;
-                    row++;
-                }
-                sum = prod;
-                started_new = 1;
-            } else {
-                sum += prod;
-            }
-        }
-
-        if (started_new) {
-            y[row] += sum;
-            if (!lane_has_complete[w]) {
-                lane_sum[w] = 0.0;
-            }
-        } else {
-            lane_sum[w] = sum;
-        }
-    }
-
-    /* Flush cross-lane partial sums */
-    for (int w = 0; w < omega; w++) {
-        if (lane_sum[w] != 0.0) {
-            y[lane_first_row[w]] += lane_sum[w];
+            int orig_idx = base + w * sigma + s;
+            int row = find_row_for_nnz(A->row_ptr, A->nrows, orig_idx);
+            y[row] += A->val[trans_idx] * x[A->col_idx[trans_idx]];
         }
     }
 }

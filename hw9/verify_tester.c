@@ -6,109 +6,42 @@
 
 #define EPSILON 1e-7
 
-/* Linear scan value retrieval helper for confirmation matching */
-double get_coo_value(TSparseMatrix *M, unsigned int r, unsigned int c) {
-    if (!M || !M->elements) return 0.0;
-    
-    for (unsigned int i = 0; i < M->nnz; i++) {
-        if ((unsigned int)M->elements[i].r == r && (unsigned int)M->elements[i].c == c) {
-            return M->elements[i].val;
+static int check_vec(const double *ref, const double *got, unsigned int n, const char *name) {
+    double max_err = 0.0;
+    for (unsigned int i = 0; i < n; i++) {
+        double d = fabs(ref[i] - got[i]);
+        if (d > max_err) max_err = d;
+        if (d > EPSILON) {
+            fprintf(stderr, "[FAIL] %s row %u: ref=%g got=%g\n", name, i, ref[i], got[i]);
+            return 0;
         }
     }
-    return 0.0;
-}
-
-/* Structural verification driver mapping thread calculation parity */
-bool verify_results(TSparseMatrix *seq, TSparseMatrix *par) {
-    if (!seq || !par) {
-        fprintf(stderr, "Error: One or both matrices evaluate to NULL.\n");
-        return false;
-    }
-
-    if (seq->nrows != par->nrows || seq->ncols != par->ncols) {
-        fprintf(stderr, "Dimension Mismatch! Sequential: %ux%u, Parallel: %ux%u\n", 
-                seq->nrows, seq->ncols, par->nrows, par->ncols);
-        return false;
-    }
-
-    printf("Verifying matrix elements against ground truth (Tolerance = %e)...\n", EPSILON);
-
-    for (unsigned int i = 0; i < seq->nnz; i++) {
-        unsigned int r = seq->elements[i].r;
-        unsigned int c = seq->elements[i].c;
-        double val_seq = seq->elements[i].val;
-        double val_par = get_coo_value(par, r, c);
-
-        if (fabs(val_seq - val_par) > EPSILON) {
-            fprintf(stderr, "Mismatch detected at index [%u][%u]! Seq value: %f, Par value: %f\n", 
-                    r, c, val_seq, val_par);
-            return false;
-        }
-    }
-
-    for (unsigned int i = 0; i < par->nnz; i++) {
-        unsigned int r = par->elements[i].r;
-        unsigned int c = par->elements[i].c;
-        double val_par = par->elements[i].val;
-        double val_seq = get_coo_value(seq, r, c);
-
-        if (fabs(val_seq - val_par) > EPSILON) {
-            fprintf(stderr, "Phantom mismatch detected at index [%u][%u]! Seq value: %f, Par value: %f\n", 
-                    r, c, val_seq, val_par);
-            return false;
-        }
-    }
-
-    return true;
+    printf("[PASS] %s (max_err=%e)\n", name, max_err);
+    return 1;
 }
 
 int main(int argc, char *argv[]) {
-    if (argc < 4) {
-        fprintf(stderr, "Usage: %s <MatrixA.mtx> <MatrixB.mtx> <num_threads>\n", argv[0]);
-        return EXIT_FAILURE;
+    if (argc < 3) return EXIT_FAILURE;
+    int threads = atoi(argv[2]);
+    if (threads <= 0) return EXIT_FAILURE;
+    TSparseMatrix *coo = read_coo_matrix(argv[1]);
+    if (!coo) return EXIT_FAILURE;
+    CSRMatrix *csr = coo_to_csr(coo);
+    CSR5Matrix *c5 = csr_to_csr5(csr, CSR5_OMEGA, CSR5_SIGMA);
+    double *x = malloc(csr->ncols * sizeof(double));
+    double *y_ref = calloc(csr->nrows, sizeof(double));
+    double *y_seq = calloc(csr->nrows, sizeof(double));
+    double *y_par = calloc(csr->nrows, sizeof(double));
+    for (unsigned int i = 0; i < csr->ncols; i++) x[i] = 1.0;
+    for (unsigned int r = 0; r < csr->nrows; r++) {
+        double s = 0.0;
+        for (int j = csr->row_ptr[r]; j < csr->row_ptr[r + 1]; j++) s += csr->val[j] * x[csr->col_idx[j]];
+        y_ref[r] = s;
     }
-
-    const char *fileA = argv[1];
-    const char *fileB = argv[2];
-    int num_threads = atoi(argv[3]);
-
-    if (num_threads <= 0) {
-        fprintf(stderr, "Error: Thread allocation must be a positive integer.\n");
-        return EXIT_FAILURE;
-    }
-
-    printf("Loading sparse datasets into memory structures...\n");
-    TSparseMatrix *A = read_coo_matrix(fileA);
-    TSparseMatrix *B = read_coo_matrix(fileB);
-
-    if (!A || !B) {
-        fprintf(stderr, "Error loading input matrices.\n");
-        free_sparse_matrix(A);
-        free_sparse_matrix(B);
-        return EXIT_FAILURE;
-    }
-
-    printf("Matrix A Loaded: %u x %u (%u NNZ)\n", A->nrows, A->ncols, A->nnz);
-    printf("Matrix B Loaded: %u x %u (%u NNZ)\n", B->nrows, B->ncols, B->nnz);
-
-    printf("Executing single-threaded baseline matrix calculation...\n");
-    TSparseMatrix *res_seq = spmm_sequential(A, B);
-
-    printf("Executing parallel multi-core engine with %d threads...\n", num_threads);
-    TSparseMatrix *res_par = spmm_parallel(A, B, num_threads);
-
-    bool success = verify_results(res_seq, res_par);
-
-    free_sparse_matrix(A);
-    free_sparse_matrix(B);
-    free_sparse_matrix(res_seq);
-    free_sparse_matrix(res_par);
-
-    if (success) {
-        printf("\n>> SUCCESS: Multithreaded execution calculations mirror structural ground truth flawlessly!\n");
-        return EXIT_SUCCESS;
-    } else {
-        printf("\n>> FAILURE: Discrepancy errors discovered between thread processing executions.\n");
-        return EXIT_FAILURE;
-    }
+    csr5_spmv_sequential(c5, x, y_seq);
+    csr5_spmv_parallel(c5, x, y_par, threads);
+    int ok = check_vec(y_ref, y_seq, csr->nrows, "SEQ") && check_vec(y_ref, y_par, csr->nrows, "PAR");
+    free(x); free(y_ref); free(y_seq); free(y_par);
+    free_csr5_matrix(c5); free_csr_matrix(csr); free_sparse_matrix(coo);
+    return ok ? EXIT_SUCCESS : EXIT_FAILURE;
 }

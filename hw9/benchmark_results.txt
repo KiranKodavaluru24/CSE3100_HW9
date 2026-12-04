@@ -1,0 +1,80 @@
+=== small-matrix/cavity05.mtx ===
+[PASS] SEQ (max_err=0.000000e+00)
+[PASS] PAR (max_err=2.012279e-16)
+SEQ | small-matrix/cavity05.mtx | NNZ: 32747 | Tiles: 511 | Conv: 1.084 ms | SpMV: 0.4190 ms | GFLOPS: 0.1563 | y[0]: 0.544444
+PAR (1 threads) | small-matrix/cavity05.mtx | NNZ: 32747 | Tiles: 511 | SpMV: 0.5629 ms | GFLOPS: 0.1164 | y[0]: 0.544444
+PAR (2 threads) | small-matrix/cavity05.mtx | NNZ: 32747 | Tiles: 511 | SpMV: 0.7300 ms | GFLOPS: 0.0897 | y[0]: 0.544444
+PAR (4 threads) | small-matrix/cavity05.mtx | NNZ: 32747 | Tiles: 511 | SpMV: 1.0696 ms | GFLOPS: 0.0612 | y[0]: 0.544444
+PAR (8 threads) | small-matrix/cavity05.mtx | NNZ: 32747 | Tiles: 511 | SpMV: 1.3927 ms | GFLOPS: 0.0470 | y[0]: 0.544444
+=== small-matrix/dw2048.mtx ===
+[PASS] SEQ (max_err=0.000000e+00)
+[PASS] PAR (max_err=0.000000e+00)
+SEQ | small-matrix/dw2048.mtx | NNZ: 10114 | Tiles: 158 | Conv: 0.656 ms | SpMV: 0.2270 ms | GFLOPS: 0.0891 | y[0]: 0.441848
+PAR (1 threads) | small-matrix/dw2048.mtx | NNZ: 10114 | Tiles: 158 | SpMV: 0.4372 ms | GFLOPS: 0.0463 | y[0]: 0.441848
+PAR (2 threads) | small-matrix/dw2048.mtx | NNZ: 10114 | Tiles: 158 | SpMV: 0.3729 ms | GFLOPS: 0.0543 | y[0]: 0.441848
+PAR (4 threads) | small-matrix/dw2048.mtx | NNZ: 10114 | Tiles: 158 | SpMV: 0.4095 ms | GFLOPS: 0.0494 | y[0]: 0.441848
+PAR (8 threads) | small-matrix/dw2048.mtx | NNZ: 10114 | Tiles: 158 | SpMV: 0.6954 ms | GFLOPS: 0.0291 | y[0]: 0.441848
+=== small-matrix/west1505.mtx ===
+[PASS] SEQ (max_err=0.000000e+00)
+[PASS] PAR (max_err=0.000000e+00)
+SEQ | small-matrix/west1505.mtx | NNZ: 5445 | Tiles: 85 | Conv: 0.259 ms | SpMV: 0.1195 ms | GFLOPS: 0.0911 | y[0]: 1
+PAR (1 threads) | small-matrix/west1505.mtx | NNZ: 5445 | Tiles: 85 | SpMV: 0.1800 ms | GFLOPS: 0.0605 | y[0]: 1
+PAR (2 threads) | small-matrix/west1505.mtx | NNZ: 5445 | Tiles: 85 | SpMV: 0.1844 ms | GFLOPS: 0.0590 | y[0]: 1
+PAR (4 threads) | small-matrix/west1505.mtx | NNZ: 5445 | Tiles: 85 | SpMV: 0.5050 ms | GFLOPS: 0.0216 | y[0]: 1
+PAR (8 threads) | small-matrix/west1505.mtx | NNZ: 5445 | Tiles: 85 | SpMV: 0.6266 ms | GFLOPS: 0.0174 | y[0]: 1
+=== medium-matrix/cry10000.mtx ===
+[PASS] SEQ (max_err=0.000000e+00)
+[PASS] PAR (max_err=2.775558e-17)
+SEQ | medium-matrix/cry10000.mtx | NNZ: 49699 | Tiles: 776 | Conv: 3.138 ms | SpMV: 1.2567 ms | GFLOPS: 0.0791 | y[0]: -2095.4
+PAR (1 threads) | medium-matrix/cry10000.mtx | NNZ: 49699 | Tiles: 776 | SpMV: 1.3554 ms | GFLOPS: 0.0733 | y[0]: -2095.4
+PAR (2 threads) | medium-matrix/cry10000.mtx | NNZ: 49699 | Tiles: 776 | SpMV: 1.8134 ms | GFLOPS: 0.0548 | y[0]: -2095.4
+PAR (4 threads) | medium-matrix/cry10000.mtx | NNZ: 49699 | Tiles: 776 | SpMV: 1.1941 ms | GFLOPS: 0.0832 | y[0]: -2095.4
+PAR (8 threads) | medium-matrix/cry10000.mtx | NNZ: 49699 | Tiles: 776 | SpMV: 1.5449 ms | GFLOPS: 0.0643 | y[0]: -2095.4
+=== medium-matrix/memplus.mtx ===
+[PASS] SEQ (max_err=0.000000e+00)
+[PASS] PAR (max_err=8.641091e-17)
+SEQ | medium-matrix/memplus.mtx | NNZ: 126150 | Tiles: 1971 | Conv: 5.458 ms | SpMV: 2.7399 ms | GFLOPS: 0.0921 | y[0]: 8.17812e-05
+PAR (1 threads) | medium-matrix/memplus.mtx | NNZ: 126150 | Tiles: 1971 | SpMV: 3.1786 ms | GFLOPS: 0.0794 | y[0]: 8.17812e-05
+PAR (2 threads) | medium-matrix/memplus.mtx | NNZ: 126150 | Tiles: 1971 | SpMV: 3.1801 ms | GFLOPS: 0.0793 | y[0]: 8.17812e-05
+PAR (4 threads) | medium-matrix/memplus.mtx | NNZ: 126150 | Tiles: 1971 | SpMV: 3.1425 ms | GFLOPS: 0.0803 | y[0]: 8.17812e-05
+PAR (8 threads) | medium-matrix/memplus.mtx | NNZ: 126150 | Tiles: 1971 | SpMV: 3.2271 ms | GFLOPS: 0.0782 | y[0]: 8.17812e-05
+=== medium-matrix/rw5151.mtx ===
+[PASS] SEQ (max_err=0.000000e+00)
+[PASS] PAR (max_err=0.000000e+00)
+SEQ | medium-matrix/rw5151.mtx | NNZ: 20199 | Tiles: 315 | Conv: 1.080 ms | SpMV: 0.5448 ms | GFLOPS: 0.0741 | y[0]: 1
+PAR (1 threads) | medium-matrix/rw5151.mtx | NNZ: 20199 | Tiles: 315 | SpMV: 0.7086 ms | GFLOPS: 0.0570 | y[0]: 1
+PAR (2 threads) | medium-matrix/rw5151.mtx | NNZ: 20199 | Tiles: 315 | SpMV: 0.7906 ms | GFLOPS: 0.0511 | y[0]: 1
+PAR (4 threads) | medium-matrix/rw5151.mtx | NNZ: 20199 | Tiles: 315 | SpMV: 2.6314 ms | GFLOPS: 0.0154 | y[0]: 1
+PAR (8 threads) | medium-matrix/rw5151.mtx | NNZ: 20199 | Tiles: 315 | SpMV: 1.2132 ms | GFLOPS: 0.0333 | y[0]: 1
+=== medium-matrix/utm5940.mtx ===
+[PASS] SEQ (max_err=0.000000e+00)
+[PASS] PAR (max_err=2.775558e-17)
+SEQ | medium-matrix/utm5940.mtx | NNZ: 83842 | Tiles: 1310 | Conv: 3.097 ms | SpMV: 1.4702 ms | GFLOPS: 0.1141 | y[0]: -0.707107
+PAR (1 threads) | medium-matrix/utm5940.mtx | NNZ: 83842 | Tiles: 1310 | SpMV: 1.8838 ms | GFLOPS: 0.0890 | y[0]: -0.707107
+PAR (2 threads) | medium-matrix/utm5940.mtx | NNZ: 83842 | Tiles: 1310 | SpMV: 1.4477 ms | GFLOPS: 0.1158 | y[0]: -0.707107
+PAR (4 threads) | medium-matrix/utm5940.mtx | NNZ: 83842 | Tiles: 1310 | SpMV: 2.1447 ms | GFLOPS: 0.0782 | y[0]: -0.707107
+PAR (8 threads) | medium-matrix/utm5940.mtx | NNZ: 83842 | Tiles: 1310 | SpMV: 4.2861 ms | GFLOPS: 0.0391 | y[0]: -0.707107
+=== large-matrix/af23560.mtx ===
+[PASS] SEQ (max_err=0.000000e+00)
+[PASS] PAR (max_err=1.387779e-14)
+SEQ | large-matrix/af23560.mtx | NNZ: 484256 | Tiles: 7566 | Conv: 19.085 ms | SpMV: 8.7379 ms | GFLOPS: 0.1108 | y[0]: -23.4413
+PAR (1 threads) | large-matrix/af23560.mtx | NNZ: 484256 | Tiles: 7566 | SpMV: 8.3224 ms | GFLOPS: 0.1164 | y[0]: -23.4413
+PAR (2 threads) | large-matrix/af23560.mtx | NNZ: 484256 | Tiles: 7566 | SpMV: 7.5358 ms | GFLOPS: 0.1285 | y[0]: -23.4413
+PAR (4 threads) | large-matrix/af23560.mtx | NNZ: 484256 | Tiles: 7566 | SpMV: 9.6524 ms | GFLOPS: 0.1003 | y[0]: -23.4413
+PAR (8 threads) | large-matrix/af23560.mtx | NNZ: 484256 | Tiles: 7566 | SpMV: 8.2185 ms | GFLOPS: 0.1178 | y[0]: -23.4413
+=== large-matrix/fidapm11.mtx ===
+[PASS] SEQ (max_err=0.000000e+00)
+[PASS] PAR (max_err=8.673617e-19)
+SEQ | large-matrix/fidapm11.mtx | NNZ: 623554 | Tiles: 9743 | Conv: 22.035 ms | SpMV: 9.9658 ms | GFLOPS: 0.1251 | y[0]: 0.000487689
+PAR (1 threads) | large-matrix/fidapm11.mtx | NNZ: 623554 | Tiles: 9743 | SpMV: 14.1205 ms | GFLOPS: 0.0883 | y[0]: 0.000487689
+PAR (2 threads) | large-matrix/fidapm11.mtx | NNZ: 623554 | Tiles: 9743 | SpMV: 9.4729 ms | GFLOPS: 0.1317 | y[0]: 0.000487689
+PAR (4 threads) | large-matrix/fidapm11.mtx | NNZ: 623554 | Tiles: 9743 | SpMV: 9.7191 ms | GFLOPS: 0.1283 | y[0]: 0.000487689
+PAR (8 threads) | large-matrix/fidapm11.mtx | NNZ: 623554 | Tiles: 9743 | SpMV: 10.0290 ms | GFLOPS: 0.1244 | y[0]: 0.000487689
+=== large-matrix/s3dkt3m2.mtx ===
+[PASS] SEQ (max_err=0.000000e+00)
+[PASS] PAR (max_err=0.000000e+00)
+SEQ | large-matrix/s3dkt3m2.mtx | NNZ: 1921955 | Tiles: 30030 | Conv: 72.108 ms | SpMV: 48.8906 ms | GFLOPS: 0.0786 | y[0]: 804.932
+PAR (1 threads) | large-matrix/s3dkt3m2.mtx | NNZ: 1921955 | Tiles: 30030 | SpMV: 37.0179 ms | GFLOPS: 0.1038 | y[0]: 804.932
+PAR (2 threads) | large-matrix/s3dkt3m2.mtx | NNZ: 1921955 | Tiles: 30030 | SpMV: 32.8602 ms | GFLOPS: 0.1170 | y[0]: 804.932
+PAR (4 threads) | large-matrix/s3dkt3m2.mtx | NNZ: 1921955 | Tiles: 30030 | SpMV: 33.2811 ms | GFLOPS: 0.1155 | y[0]: 804.932
+PAR (8 threads) | large-matrix/s3dkt3m2.mtx | NNZ: 1921955 | Tiles: 30030 | SpMV: 39.4836 ms | GFLOPS: 0.0974 | y[0]: 804.932
