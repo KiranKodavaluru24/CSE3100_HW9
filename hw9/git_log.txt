@@ -1,0 +1,69 @@
+commit 0c4d0d47bcc8f9b96b74a6b63f5f4d00e763ffcd
+Author: KiranKodavaluru24 <kirantajes@gmail.com>
+Date:   Fri Dec 4 03:55:22 2026 +0000
+
+    Rename REPORT.md to report.md
+
+ hw9/{REPORT.md => report.md} | 0
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+commit 20b3cd74ef05c2d2d82c5544d7c27f8c3b92cb7c
+Author: KiranKodavaluru24 <kirantajes@gmail.com>
+Date:   Fri Dec 4 03:05:32 2026 +0000
+
+    Complete HW9 CSR5 SpMV implementation, verification, and benchmarks
+
+ hw9/REPORT.md             |  91 ++++++++++++++++++++++++++
+ hw9/benchmark_results.txt |  80 +++++++++++++++++++++++
+ hw9/csr5.c                |  46 ++-----------
+ hw9/main_par.c            |  60 ++++++++---------
+ hw9/main_seq.c            |  57 ++++++++--------
+ hw9/verify_tester.c       | 161 ++++++++++++++--------------------------------
+ 6 files changed, 278 insertions(+), 217 deletions(-)
+
+commit 768b02fa42986bbace26e1f838497236fc0c5c11
+Author: Carlos Costas <pko24001@uconn.edu>
+Date:   Thu Dec 3 04:39:05 2026 +0000
+
+    files
+
+ README.md                        |      1 -
+ hw9/Makefile                     |     29 +
+ hw9/csr5.c                       |    292 +
+ hw9/csr5.o                       |    Bin 0 -> 36200 bytes
+ hw9/large-matrix/af23560.mtx     | 484258 ++++++++++++++++++++++++++++++++++++
+ hw9/large-matrix/fidapm11.mtx.gz |    Bin 0 -> 4020705 bytes
+ hw9/large-matrix/s3dkt3m2.mtx.gz |    Bin 0 -> 10058550 bytes
+ hw9/links.txt                    |     15 +
+ hw9/main_par.c                   |     39 +
+ hw9/main_par.o                   |    Bin 0 -> 12600 bytes
+ hw9/main_seq.c                   |     36 +
+ hw9/main_seq.o                   |    Bin 0 -> 14160 bytes
+ hw9/matrix.h                     |     73 +
+ hw9/medium-matrix/cry10000.mtx   |  49701 ++++
+ hw9/medium-matrix/memplus.mtx    | 126152 ++++++++++
+ hw9/medium-matrix/rw5151.mtx     |  20203 ++
+ hw9/medium-matrix/utm5940.mtx    |  83844 +++++++
+ hw9/mmio.c                       |    511 +
+ hw9/mmio.h                       |     89 +
+ hw9/mmio.o                       |    Bin 0 -> 44168 bytes
+ hw9/mmul_sparse.c                |    288 +
+ hw9/mmul_sparse.o                |    Bin 0 -> 35872 bytes
+ hw9/run-verification             |    Bin 0 -> 88536 bytes
+ hw9/small-matrix/cavity05.mtx    |  32749 +++
+ hw9/small-matrix/dw2048.mtx      |  10116 +
+ hw9/small-matrix/west1505.mtx    |   5447 +
+ hw9/test-spmm-par                |    Bin 0 -> 80080 bytes
+ hw9/test-spmm-seq                |    Bin 0 -> 80488 bytes
+ hw9/verify_tester.c              |    114 +
+ hw9/verify_tester.o              |    Bin 0 -> 24776 bytes
+ 30 files changed, 813956 insertions(+), 1 deletion(-)
+
+commit a3de2db7e978e0d0e9c74098e18f68c55e70a081
+Author: Carlos Costas <pko24001@uconn.edu>
+Date:   Tue Dec 1 12:29:24 2026 -0500
+
+    Initial commit
+
+ README.md | 1 +
+ 1 file changed, 1 insertion(+)
